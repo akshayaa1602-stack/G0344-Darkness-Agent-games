@@ -7,51 +7,94 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="hud-header">
-      <div class="brand">
+  <canvas id="game-canvas" aria-label="Darkness Agent full-screen game canvas"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Full-screen Main Menu -->
+  <main id="main-menu" class="menu-screen">
+    <div class="menu-content">
+      <div class="badge">
         <span class="status-dot" aria-hidden="true"></span>
-        <h1>G0344 <span class="accent">DARKNESS AGENT</span></h1>
+        <span>G0344 // CLASSIFIED STEALTH OPERATION</span>
       </div>
-      <div class="hud-stats">
-        <div class="stat">
-          <span class="label">SECTOR</span>
-          <span class="value" id="hud-sector">01</span>
-        </div>
-        <div class="stat">
-          <span class="label">VISIBILITY</span>
-          <span class="value value-stealth" id="hud-visibility">HIDDEN</span>
-        </div>
-        <div class="stat">
-          <span class="label">ALERT</span>
-          <span class="value" id="hud-alert">0%</span>
-        </div>
+
+      <h1 class="game-title">
+        DARKNESS
+        <span class="title-accent">AGENT</span>
+      </h1>
+
+      <p class="tagline">
+        Slip past the surveillance grid. Stay unseen in the shadows. Complete the mission undetected.
+      </p>
+
+      <div class="actions">
+        <button type="button" id="start-btn" class="btn-start">
+          <span>START GAME</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
       </div>
-    </header>
 
-    <main class="viewport">
-      <canvas id="game-canvas" width="960" height="540" aria-label="G0344 Darkness Agent Game Canvas"></canvas>
-
-      <div class="overlay" id="start-overlay">
-        <div class="overlay-card">
-          <p class="eyebrow">STEALTH OPERATIONS</p>
-          <h2>DARKNESS AGENT</h2>
-          <p class="subtitle">Infiltrate the facility. Stay in the shadows. Avoid detection.</p>
-          <button type="button" id="start-btn" class="btn-primary">INITIALIZE MISSION</button>
-          <div class="controls-hint">
-            <span><kbd>WASD</kbd> / <kbd>ARROWS</kbd> Move</span>
-            <span><kbd>SHIFT</kbd> Crouch / Silent</span>
-            <span><kbd>E</kbd> Interact</span>
+      <section class="instructions" aria-labelledby="instructions-heading">
+        <h2 id="instructions-heading">MISSION INSTRUCTIONS</h2>
+        <div class="instruction-grid">
+          <div class="instruction-item">
+            <div class="keys">
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+            </div>
+            <p>Move agent through the facility</p>
+          </div>
+          <div class="instruction-item">
+            <div class="keys">
+              <kbd>SHIFT</kbd>
+            </div>
+            <p>Silent crouch to reduce noise</p>
+          </div>
+          <div class="instruction-item">
+            <div class="keys">
+              <kbd>E</kbd>
+            </div>
+            <p>Hack terminals &amp; interact</p>
+          </div>
+          <div class="instruction-item">
+            <div class="keys">
+              <kbd>ESC</kbd>
+            </div>
+            <p>Return to the main screen</p>
           </div>
         </div>
-      </div>
-    </main>
+      </section>
+    </div>
 
-    <footer class="hud-footer">
-      <span id="status-text">SYSTEM READY // AWAITING DEPLOYMENT</span>
-      <span class="build-tag">BUILD 0.1.0</span>
+    <footer class="menu-footer">
+      <span>SYSTEM STATUS: <strong class="online">ONLINE</strong></span>
+      <span>BUILD 0.2.0</span>
     </footer>
-  </div>
+  </main>
+
+  <!-- Minimal Active Game HUD -->
+  <header id="game-hud" class="game-hud hidden" aria-hidden="true">
+    <div class="hud-left">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="hud-title">DARKNESS AGENT</span>
+    </div>
+    <div class="hud-stats">
+      <div class="stat">
+        <span class="label">SECTOR</span>
+        <span class="value" id="hud-sector">01</span>
+      </div>
+      <div class="stat">
+        <span class="label">VISIBILITY</span>
+        <span class="value stealth" id="hud-visibility">HIDDEN</span>
+      </div>
+      <div class="stat">
+        <span class="label">ALERT</span>
+        <span class="value" id="hud-alert">0%</span>
+      </div>
+    </div>
+    <button type="button" id="menu-btn" class="btn-menu">MENU</button>
+  </header>
 
   <script src="game.js"></script>
 </body>
