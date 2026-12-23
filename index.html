@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0344 – Darkness Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-header">
+      <div class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <h1>G0344 <span class="accent">DARKNESS AGENT</span></h1>
+      </div>
+      <div class="hud-stats">
+        <div class="stat">
+          <span class="label">SECTOR</span>
+          <span class="value" id="hud-sector">01</span>
+        </div>
+        <div class="stat">
+          <span class="label">VISIBILITY</span>
+          <span class="value value-stealth" id="hud-visibility">HIDDEN</span>
+        </div>
+        <div class="stat">
+          <span class="label">ALERT</span>
+          <span class="value" id="hud-alert">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="viewport">
+      <canvas id="game-canvas" width="960" height="540" aria-label="G0344 Darkness Agent Game Canvas"></canvas>
+
+      <div class="overlay" id="start-overlay">
+        <div class="overlay-card">
+          <p class="eyebrow">STEALTH OPERATIONS</p>
+          <h2>DARKNESS AGENT</h2>
+          <p class="subtitle">Infiltrate the facility. Stay in the shadows. Avoid detection.</p>
+          <button type="button" id="start-btn" class="btn-primary">INITIALIZE MISSION</button>
+          <div class="controls-hint">
+            <span><kbd>WASD</kbd> / <kbd>ARROWS</kbd> Move</span>
+            <span><kbd>SHIFT</kbd> Crouch / Silent</span>
+            <span><kbd>E</kbd> Interact</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="hud-footer">
+      <span id="status-text">SYSTEM READY // AWAITING DEPLOYMENT</span>
+      <span class="build-tag">BUILD 0.1.0</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
